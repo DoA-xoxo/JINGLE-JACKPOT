@@ -423,3 +423,7 @@ footer{background:#294638}
 .hero-desc{text-align:center;margin:24px auto 0;letter-spacing:2px;line-height:2}
 .hero-foot{width:100%;margin-top:52px}
 @media(max-width:850px){.header{display:grid;grid-template-columns:1fr auto}.header nav{grid-column:1/-1;justify-content:center}.header .account{grid-column:2;grid-row:1}.hero{min-height:0;padding:54px 20px 24px}.hero-logo{width:min(88vw,520px)}.hero-desc{font-size:12px;margin-top:18px}.hero-foot{margin-top:34px}}
+
+
+/* Render the existing transparent burgundy logo in ivory white. */
+.hero-logo{filter:brightness(0) invert(1)}
