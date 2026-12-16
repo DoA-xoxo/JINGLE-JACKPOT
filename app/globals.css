@@ -301,7 +301,7 @@ body{background:#f7f0e5;color:#342820}
 .section-heading h2,.hall h2{font-family:'Noto Serif KR',serif;font-size:clamp(26px,4vw,38px);letter-spacing:-1px}
 .section-heading>p{font-size:12px;color:#77695d}
 .game-grid{gap:14px}
-.game-card{min-height:245px;padding:22px;background:#fffaf2;border:1px solid #e2d6c4;border-radius:3px;box-shadow:0 3px 12px #51351a0a}
+.game-card{min-height:245px;padding:22px;background:#fffaf2;border:1px solid #e2d6c4;border-radius:16px;box-shadow:0 3px 12px #51351a0a}
 .game-card-top,.game-type{font-size:9px}
 .game-symbol{font-size:42px}
 .game-card h3{font-family:'Noto Serif KR',serif;font-size:20px;color:#81272e}
