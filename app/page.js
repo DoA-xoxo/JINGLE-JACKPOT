@@ -206,7 +206,7 @@ export default function Home() {
   const candleStage=result&&result.stage?result.stage:0;
 
   return <main className="site-shell">
-    <div className="topline"><span>✦ EST. CHRISTMAS TIME ✦</span><span>NO CASH VALUE · JUST FOR FUN</span></div>
+    <div className="topline"><span>✦ HODO THEATER ✦</span><span></span></div>
     <header className="header">
       <a className="wordmark" href="#"><span className="wordmark-small">THE MOST WONDERFUL</span><span>JINGLE <i>✦</i> JACKPOT!</span><span className="wordmark-small">CHRISTMAS GAME PARLOUR</span></a>
       <nav><a href="#games">게임</a><a href="#rankings">명예의 전당</a></nav>
@@ -224,8 +224,8 @@ export default function Home() {
 
 
 
-    <section className="hall" id="rankings"><p className="eyebrow">명예의 전당</p><h2>HALL OF <em>FAME</em></h2><div className="ranking-grid cumulative-ranking"><article><span className="rank-icon">♛</span><div><small>LUCKY STAR</small><h3>CUMULATIVE WINNINGS</h3><p>누적 당첨금 랭킹</p>{boards.luckyStar&&boards.luckyStar.slice(0,10).map((x,i)=><p key={x.nickname}>{i+1}. {x.nickname} · ✷ {Number(x.winnings).toLocaleString()}</p>)}</div><b>{boards.luckyStar&&boards.luckyStar.length?'TOP 10':'—'}</b></article></div></section>
-    <footer><div className="footer-mark">JINGLE <i>✦</i> JACKPOT!</div><p>A LITTLE CHRISTMAS, A LOT OF LUCK!</p><small>ⓒ胡桃劇場</small></footer>
+    <section className="hall" id="rankings"><p className="eyebrow">명예의 전당</p><h2>HALL OF <em>FAME</em></h2><div className="ranking-grid cumulative-ranking"><article><span className="rank-icon">♛</span><div><small>행운의 주인공</small><h3>누적 당첨</h3><p>누적 당첨금 랭킹</p>{boards.luckyStar&&boards.luckyStar.slice(0,10).map((x,i)=><p key={x.nickname}>{i+1}. {x.nickname} · ✷ {Number(x.winnings).toLocaleString()}</p>)}</div><b>{boards.luckyStar&&boards.luckyStar.length?'TOP 10':'—'}</b></article></div></section>
+    <footer><div className="footer-mark">JINGLE <i>✦</i> JACKPOT!</div><p></p><small>ⓒ胡桃劇場</small></footer>
 
     {activeGame&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget&&!playing)setActiveGame(null);}}><form className="auth-modal game-modal" onSubmit={activeGame.code==='last-candle'?e=>{e.preventDefault();candleAction('start');}:playGame}>
       <button type="button" className="modal-close" onClick={()=>setActiveGame(null)} disabled={playing}>×</button>
