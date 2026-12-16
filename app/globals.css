@@ -360,3 +360,10 @@ footer{background:#294638}
  .modal-submit{min-height:48px}
 }
 @media(max-width:380px){.game-grid{grid-template-columns:1fr}.game-card{display:grid;grid-template-columns:56px 1fr;column-gap:10px;align-items:center}.game-card-top{grid-column:1/-1}.game-symbol{grid-row:2/5;margin:4px 0}.game-type,.game-card h3,.game-card p{grid-column:2}.game-card h3{margin:2px 0}.game-card p{margin:0}}
+
+
+/* Hero layout after removing the decorative Christmas poster */
+.hero{grid-template-columns:minmax(0,1fr);min-height:360px}
+.hero-copy{grid-column:1;max-width:760px}
+.hero-foot{grid-column:1}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-copy{grid-row:auto}}
