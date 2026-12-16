@@ -434,3 +434,7 @@ footer{background:#294638}
 .game-closed-card h3{font-family:Georgia,serif;font-size:clamp(22px,3vw,32px);font-weight:400;margin:0 0 14px}
 .game-closed-card p{font-size:13px;line-height:2;color:#8b7a68;margin:0 0 24px;letter-spacing:1px}
 .game-closed-card small{font-size:9px;letter-spacing:.16em;color:#a18765}
+
+
+/* Match the portal greeting text size (11px) on desktop and mobile. */
+.hero-desc{font-size:11px}
