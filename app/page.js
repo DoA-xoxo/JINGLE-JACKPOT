@@ -209,23 +209,23 @@ export default function Home() {
     <div className="topline"><span>✦ EST. CHRISTMAS TIME ✦</span><span>NO CASH VALUE · JUST FOR FUN</span></div>
     <header className="header">
       <a className="wordmark" href="#"><span className="wordmark-small">THE MOST WONDERFUL</span><span>JINGLE <i>✦</i> JACKPOT!</span><span className="wordmark-small">CHRISTMAS GAME PARLOUR</span></a>
-      <nav><a href="#games">THE GAMES</a><a href="#lottery">CHRISTMAS LOTTERY</a><a href="#rankings">HALL OF FAME</a></nav>
-      <div className="account">{user?<><span className="balance">{user.nickname}<b>{Number(user.points||0).toLocaleString()} ✷</b></span><button className="login-btn" onClick={logout}>LOG OUT</button></>:<button className="login-btn" onClick={()=>{setAuthOpen(true);}}>PORTAL LOGIN</button>}</div>
+      <nav><a href="#games">게임</a><a href="#rankings">명예의 전당</a></nav>
+      <div className="account">{user?<><span className="balance">{user.nickname}<b>별사탕 {Number(user.points||0).toLocaleString()}</b></span><button className="login-btn" onClick={logout}>LOG OUT</button></>:<button className="login-btn" onClick={()=>{setAuthOpen(true);}}>PORTAL LOGIN</button>}</div>
     </header>
 
     <section className="hero">
       <div className="hero-copy"><p className="eyebrow">A LITTLE CHRISTMAS, A LOT OF LUCK!</p><h1>LET THE<br/><em>HOLIDAY</em><br/>MAGIC BEGIN.</h1><p className="hero-desc">반짝이는 선물과 조금은 위험한 행운이 기다리는<br/>빈티지 크리스마스 게임 파를러에 오신 걸 환영해요.</p><a className="cta" href="#games">FIND YOUR FORTUNE <span>↗</span></a></div>
       <div className="hero-art"><div className="ornament ornament-one">✶</div><div className="poster"><span className="poster-top">A VERY MERRY</span><strong>CHRIST<br/>MAS!</strong><span className="poster-star">✦</span><span className="poster-bottom">LUCK IS IN THE AIR · 2026</span></div><div className="seal">GOOD<br/>LUCK<br/><b>✦</b></div></div>
-      <div className="hero-foot"><span>★ 6 GAMES TO PLAY</span><span>★ 1 CHRISTMAS LOTTERY</span><span>★ ONE VERY LUCKY YOU</span></div>
+      <div className="hero-foot"><span>★ 6 GAMES TO PLAY</span><span>★ ONE VERY LUCKY YOU</span></div>
     </section>
 
     <section className="section" id="games"><div className="section-heading"><div><p className="eyebrow">PICK YOUR POISON</p><h2>THE GAME <em>ROOM</em></h2></div><p>오늘의 행운은 어떤 모습일까요?</p></div>
       <div className="game-grid">{games.map(g=><article className={'game-card '+g.color} key={g.no} role="button" tabIndex={0} aria-label={g.title+' 게임 열기'} onClick={()=>openGame(g)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGame(g);}}}><div className="game-card-top"><span>GAME NO. {g.no}</span><span>✦</span></div><div className="game-symbol">{g.code==='santas-slot'?'🎰':g.code==='cursed-gift'?'🎁':g.code==='frozen-roulette'?'🎡':g.code==='reindeer-race'?'🦌':g.code==='odd-even'?'🃏':'🕯️'}</div><div className="game-type">{g.type}</div><h3>{g.title}</h3><p>{g.desc}</p></article>)}</div>
     </section>
 
-    <section className="events-section lottery-section" id="lottery"><div className="lottery-copy"><p className="eyebrow">ONLY THIS SEASON</p><h2>CHRISTMAS <em>LOTTERY</em></h2><p>크리스마스 시즌에 찾아오는 단 하나의 특별 추첨.</p><span className="coming">COMING SOON</span></div><div className="lottery-ticket"><span>✦ THE CHRISTMAS DRAW ✦</span><strong>LUCKY<br/>NUMBER</strong><i>NO. 1225</i><small>ONE TICKET · ONE WISH</small></div></section>
 
-    <section className="hall" id="rankings"><p className="eyebrow">A PLACE FOR THE LUCKIEST</p><h2>HALL OF <em>FAME</em></h2><div className="ranking-grid cumulative-ranking"><article><span className="rank-icon">♛</span><div><small>LUCKY STAR</small><h3>CUMULATIVE WINNINGS</h3><p>누적 당첨금 랭킹</p>{boards.luckyStar&&boards.luckyStar.slice(0,10).map((x,i)=><p key={x.nickname}>{i+1}. {x.nickname} · {Number(x.winnings).toLocaleString()} ✷</p>)}</div><b>{boards.luckyStar&&boards.luckyStar.length?'TOP 10':'—'}</b></article></div></section>
+
+    <section className="hall" id="rankings"><p className="eyebrow">A PLACE FOR THE LUCKIEST</p><h2>HALL OF <em>FAME</em></h2><div className="ranking-grid cumulative-ranking"><article><span className="rank-icon">♛</span><div><small>LUCKY STAR</small><h3>CUMULATIVE WINNINGS</h3><p>누적 당첨금 랭킹</p>{boards.luckyStar&&boards.luckyStar.slice(0,10).map((x,i)=><p key={x.nickname}>{i+1}. {x.nickname} · 별사탕 {Number(x.winnings).toLocaleString()}</p>)}</div><b>{boards.luckyStar&&boards.luckyStar.length?'TOP 10':'—'}</b></article></div></section>
     <footer><div className="footer-mark">JINGLE <i>✦</i> JACKPOT!</div><p>A LITTLE CHRISTMAS, A LOT OF LUCK!</p><small>ⓒ胡桃劇場</small></footer>
 
     {activeGame&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget&&!playing)setActiveGame(null);}}><form className="auth-modal game-modal" onSubmit={activeGame.code==='last-candle'?e=>{e.preventDefault();candleAction('start');}:playGame}>
@@ -243,15 +243,15 @@ export default function Home() {
         {result&&<div className="candle-status">
           {result.status==='active'&&<><strong>{candleStage} 번째 촛불이 켜졌어요!</strong><p>지금 멈추면 {({1:'1.15',2:'1.45',3:'1.85',4:'2.4',5:'3'})[candleStage]} 배를 받을 수 있어요.</p></>}
           {result.status==='lost'&&<><strong>촛불이 꺼졌어요…</strong><p>이번 라운드 당첨금은 0 P입니다.</p></>}
-          {result.status==='completed'&&<><strong>촛불 도전을 마쳤어요!</strong><p>{Number(result.payout||0).toLocaleString()} ✷ 지급 완료</p></>}
+          {result.status==='completed'&&<><strong>촛불 도전을 마쳤어요!</strong><p>별사탕 {Number(result.payout||0).toLocaleString()} 지급 완료</p></>}
         </div>}
       </div>}
 
-      {activeGame.code!=='last-candle'&&<label>YOUR WAGER (✷)<input inputMode="numeric" pattern="[0-9]*" value={wager} onChange={e=>setWager(e.target.value.replace(/[^0-9]/g,''))} required/></label>}
-      {activeGame.code==='last-candle'&&!result&&<label>YOUR WAGER (P)<input inputMode="numeric" pattern="[0-9]*" value={wager} onChange={e=>setWager(e.target.value.replace(/[^0-9]/g,''))} required/></label>}
+      {activeGame.code!=='last-candle'&&<label>베팅할 별사탕<input inputMode="numeric" pattern="[0-9]*" value={wager} onChange={e=>setWager(e.target.value.replace(/[^0-9]/g,''))} required/></label>}
+      {activeGame.code==='last-candle'&&!result&&<label>베팅할 별사탕<input inputMode="numeric" pattern="[0-9]*" value={wager} onChange={e=>setWager(e.target.value.replace(/[^0-9]/g,''))} required/></label>}
       {playResult&&playResult.error&&<p className="form-message">{playResult.error}</p>}
-      {activeGame.code!=='last-candle'&&result&&<div className="play-result"><strong>{playResult.resultLabel}</strong><p>BET {Number(result.wager).toLocaleString()} ✷ · PRIZE {Number(result.payout).toLocaleString()} P</p><p>NEW BALANCE {Number(result.balance).toLocaleString()} ✷</p></div>}
-      {activeGame.code==='last-candle'&&result&&result.status!=='active'&&<div className="play-result"><strong>{playResult.resultLabel}</strong><p>BET {Number(result.wager).toLocaleString()} P · PRIZE {Number(result.payout||0).toLocaleString()} P</p><p>NEW BALANCE {Number(result.balance).toLocaleString()} P</p><button type="button" className="secondary-game-btn" onClick={()=>setPlayResult(null)}>PLAY AGAIN</button></div>}
+      {activeGame.code!=='last-candle'&&result&&<div className="play-result"><strong>{playResult.resultLabel}</strong><p>베팅 별사탕 {Number(result.wager).toLocaleString()} · 당첨 별사탕 {Number(result.payout).toLocaleString()}</p><p>보유 별사탕 {Number(result.balance).toLocaleString()}</p></div>}
+      {activeGame.code==='last-candle'&&result&&result.status!=='active'&&<div className="play-result"><strong>{playResult.resultLabel}</strong><p>베팅 별사탕 {Number(result.wager).toLocaleString()} · 당첨 별사탕 {Number(result.payout||0).toLocaleString()}</p><p>보유 별사탕 {Number(result.balance).toLocaleString()}</p><button type="button" className="secondary-game-btn" onClick={()=>setPlayResult(null)}>PLAY AGAIN</button></div>}
       {activeGame.code==='last-candle' ? (
         result ? (
           result.status==='active' ? <div className="candle-actions"><button type="button" className="modal-submit secondary-game-btn" onClick={()=>candleAction('stop')} disabled={playing}>STOP & COLLECT</button><button type="button" className="modal-submit" onClick={()=>candleAction('continue')} disabled={playing}>{playing?'THE FLAME IS FLICKERING...':candleStage===4?'LIGHT THE FINAL CANDLE':'LIGHT THE NEXT CANDLE'}</button></div> : null
