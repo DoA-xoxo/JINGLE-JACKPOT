@@ -13,6 +13,8 @@ ALTER TABLE public.rpg_wallet_transactions
   ]));
 
 ALTER TABLE public.jingle_game_rounds RENAME COLUMN account_id TO profile_id;
+ALTER TABLE public.jingle_game_rounds DROP CONSTRAINT IF EXISTS jingle_game_rounds_game_code_check;
+ALTER TABLE public.jingle_game_rounds ADD CONSTRAINT jingle_game_rounds_game_code_check CHECK (game_code IN ('santas-slot','cursed-gift','frozen-roulette','reindeer-race','last-candle','odd-even'));
 ALTER TABLE public.jingle_candle_sessions RENAME COLUMN account_id TO profile_id;
 ALTER TABLE public.jingle_candle_actions RENAME COLUMN account_id TO profile_id;
 
