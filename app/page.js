@@ -208,13 +208,13 @@ export default function Home() {
   return <main className="site-shell">
     <div className="topline"><span>✦ HODO THEATER ✦</span><span></span></div>
     <header className="header">
-      <a className="wordmark" href="#"><span className="wordmark-small">THE MOST WONDERFUL</span><span>JINGLE <i>✦</i> JACKPOT!</span><span className="wordmark-small">CHRISTMAS GAME PARLOUR</span></a>
+      
       <nav><a href="#games">게임</a><a href="#rankings">명예의 전당</a></nav>
       <div className="account">{user?<><span className="balance">{user.nickname}<b>✷ {Number(user.points||0).toLocaleString()}</b></span><button className="login-btn" onClick={logout}>LOG OUT</button></>:<button className="login-btn" onClick={()=>{setAuthOpen(true);}}>PORTAL LOGIN</button>}</div>
     </header>
 
     <section className="hero">
-      <div className="hero-copy"><p className="eyebrow">별사탕 미니 게임</p><h1>SUGAR,<br/><em>BETTER,</em><br/>FORTUNE.</h1><p className="hero-desc">도박은 패가망신의 지름길입니다.<br/>즐거운 수준에서만 즐겨 주세요.</p></div>
+      <div className="hero-copy"><img className="hero-logo" src="/jingle-jackpot-logo.png" alt="Jingle Jackpot 로고"/><p className="hero-desc">도박은 패가망신의 지름길입니다.<br/>즐거운 수준에서만 즐겨 주세요.</p></div>
       <div className="hero-foot"><span>★ 6 GAMES TO PLAY</span><span>★</span></div>
     </section>
 
