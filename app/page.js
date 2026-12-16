@@ -127,7 +127,7 @@ function CandleArt({ lit, active }) {
 }
 
 export default function Home() {
-  const [user,setUser]=useState(null), [authOpen,setAuthOpen]=useState(false), [mode,setMode]=useState('login');
+  const [user,setUser]=useState(null), [authOpen,setAuthOpen]=useState(false);
   const [nickname,setNickname]=useState(''), [password,setPassword]=useState(''), [busy,setBusy]=useState(false), [message,setMessage]=useState('');
   const [activeGame,setActiveGame]=useState(null), [wager,setWager]=useState('100'), [selection,setSelection]=useState('1');
   const [playing,setPlaying]=useState(false), [playResult,setPlayResult]=useState(null), [slotReels,setSlotReels]=useState(['BELL','STAR','GIFT']), [raceOutcome,setRaceOutcome]=useState(null), [raceAnimating,setRaceAnimating]=useState(false), [rouletteRotation,setRouletteRotation]=useState(0), [rouletteAnimating,setRouletteAnimating]=useState(false), [rouletteOutcome,setRouletteOutcome]=useState(null);
@@ -140,7 +140,7 @@ export default function Home() {
 
   async function submitAuth(e){
     e.preventDefault();setBusy(true);setMessage('');
-    try{const res=await fetch('/api/auth/'+mode,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nickname,password})});const data=await res.json();if(!res.ok)throw new Error(data.error||'요청을 처리하지 못했습니다.');await refreshUser();setAuthOpen(false);setNickname('');setPassword('');}
+    try{const res=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nickname,password})});const data=await res.json();if(!res.ok)throw new Error(data.error||'요청을 처리하지 못했습니다.');await refreshUser();setAuthOpen(false);setNickname('');setPassword('');}
     catch(err){setMessage(err.message);}finally{setBusy(false);}
   }
 
@@ -151,7 +151,7 @@ export default function Home() {
   }
 
   async function playGame(e){
-    e.preventDefault();if(!user){setActiveGame(null);setMode('login');setAuthOpen(true);return;}
+    e.preventDefault();if(!user){setActiveGame(null);setAuthOpen(true);return;}
     setPlaying(true);setPlayResult(null);
     if(activeGame.code==='reindeer-race'){setRaceOutcome(null);setRaceAnimating(false);}
     try{
@@ -210,7 +210,7 @@ export default function Home() {
     <header className="header">
       <a className="wordmark" href="#"><span className="wordmark-small">THE MOST WONDERFUL</span><span>JINGLE <i>✦</i> JACKPOT!</span><span className="wordmark-small">CHRISTMAS GAME PARLOUR</span></a>
       <nav><a href="#games">THE GAMES</a><a href="#lottery">CHRISTMAS LOTTERY</a><a href="#rankings">HALL OF FAME</a></nav>
-      <div className="account">{user?<><span className="balance">{user.nickname}<b>{Number(user.points||0).toLocaleString()} P</b></span><button className="login-btn" onClick={logout}>LOG OUT</button></>:<button className="login-btn" onClick={()=>{setMode('login');setAuthOpen(true);}}>LOGIN / JOIN</button>}</div>
+      <div className="account">{user?<><span className="balance">{user.nickname}<b>{Number(user.points||0).toLocaleString()} P</b></span><button className="login-btn" onClick={logout}>LOG OUT</button></>:<button className="login-btn" onClick={()=>{setMode('login');setAuthOpen(true);}}>PORTAL LOGIN</button>}</div>
     </header>
 
     <section className="hero">
@@ -257,6 +257,6 @@ export default function Home() {
       <p className="auth-note">당첨금은 원금을 포함한 지급액입니다. 가상 포인트는 현금 가치가 없습니다.</p>
     </form></div>}
 
-    {authOpen&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget){setAuthOpen(false);setMessage('');}}}><form className="auth-modal" onSubmit={submitAuth}><button type="button" className="modal-close" onClick={()=>{setAuthOpen(false);setMessage('');}}>×</button><p className="eyebrow">WELCOME TO THE PARLOUR</p><h2>{mode==='login'?'GOOD TO SEE YOU.':'JOIN THE CLUB.'}</h2><p className="auth-note">기존 계정으로 로그인하거나 새 계정을 만들어 주세요.</p><label>NICKNAME<input value={nickname} onChange={e=>setNickname(e.target.value)} maxLength={20} autoComplete="username" required/></label><label>PASSWORD<input type="password" value={password} onChange={e=>setPassword(e.target.value)} maxLength={128} autoComplete={mode==='login'?'current-password':'new-password'} required/></label>{message&&<p className="form-message">{message}</p>}<button className="modal-submit" disabled={busy}>{busy?'PLEASE WAIT...':mode==='login'?'LET ME IN':'CREATE ACCOUNT'}</button><p className="switch-mode">{mode==='login'?'처음 오셨나요?':'이미 계정이 있나요?'} <button type="button" onClick={()=>{setMode(mode==='login'?'register':'login');setMessage('');}}>{mode==='login'?'회원가입':'로그인'}</button></p></form></div>}
+    {authOpen&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget){setAuthOpen(false);setMessage('');}}}><form className="auth-modal" onSubmit={submitAuth}><button type="button" className="modal-close" onClick={()=>{setAuthOpen(false);setMessage('');}}>×</button><p className="eyebrow">WELCOME TO THE PARLOUR</p><h2>GOOD TO SEE YOU.</h2><p className="auth-note">HODO 포털 계정으로 로그인해 주세요.</p><label>NICKNAME<input value={nickname} onChange={e=>setNickname(e.target.value)} maxLength={20} autoComplete="username" required/></label><label>PASSWORD<input type="password" value={password} onChange={e=>setPassword(e.target.value)} maxLength={128} autoComplete="current-password" required/></label>{message&&<p className="form-message">{message}</p>}<button className="modal-submit" disabled={busy}>{busy?'PLEASE WAIT...':mode==='login'?'LET ME IN':'CREATE ACCOUNT'}</button></form></div>}
   </main>;
 }
