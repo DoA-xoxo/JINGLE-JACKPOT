@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { isGameClosed } from '@/lib/season';
 
 const games = [
   { no:'01', title:'산타의 슬롯머신', type:'THE CLASSIC', desc:'잭팟을 터뜨려 봅시다.', rule:'세 그림 일치 8 배 · 두 그림 일치 1.2 배 · 그 외 0 배', color:'red', code:'santas-slot' },
@@ -127,16 +128,16 @@ function CandleArt({ lit, active }) {
 }
 
 export default function Home() {
-  const [user,setUser]=useState(null), [authOpen,setAuthOpen]=useState(false);
+  const [user,setUser]=useState(null), [authOpen,setAuthOpen]=useState(false), [gameClosed,setGameClosed]=useState(isGameClosed);
   const [nickname,setNickname]=useState(''), [password,setPassword]=useState(''), [busy,setBusy]=useState(false), [message,setMessage]=useState('');
   const [activeGame,setActiveGame]=useState(null), [wager,setWager]=useState('100'), [selection,setSelection]=useState('1');
   const [playing,setPlaying]=useState(false), [playResult,setPlayResult]=useState(null), [slotReels,setSlotReels]=useState(['BELL','STAR','GIFT']), [raceOutcome,setRaceOutcome]=useState(null), [raceAnimating,setRaceAnimating]=useState(false), [rouletteRotation,setRouletteRotation]=useState(0), [rouletteAnimating,setRouletteAnimating]=useState(false), [rouletteOutcome,setRouletteOutcome]=useState(null);
   const rouletteFinishRef=useRef(null);
   const [boards,setBoards]=useState({luckyStar:[],biggestJackpot:[]});
 
-  async function refreshUser(){const res=await fetch('/api/me',{cache:'no-store'});const data=await res.json();setUser(data.user||null);}
+  async function refreshUser(){const res=await fetch('/api/me',{cache:'no-store'});const data=await res.json();setUser(data.user||null);setGameClosed(data.gameClosed===true || isGameClosed());}
   function refreshBoards(){fetch('/api/leaderboards',{cache:'no-store'}).then(r=>r.json()).then(setBoards).catch(()=>{});}
-  useEffect(()=>{refreshUser().catch(()=>{});refreshBoards();},[]);
+  useEffect(()=>{refreshUser().catch(()=>{});refreshBoards();const closeCheck=setInterval(()=>{if(isGameClosed()){setGameClosed(true);setActiveGame(null);}},15000);return ()=>clearInterval(closeCheck);},[]);
 
   async function submitAuth(e){
     e.preventDefault();setBusy(true);setMessage('');
@@ -199,7 +200,7 @@ export default function Home() {
     catch(err){setPlayResult({error:err.message});}finally{setPlaying(false);}
   }
 
-  function openGame(game){setActiveGame(game);setWager('100');setSelection(game.code==='frozen-roulette'?'RED':game.code==='odd-even'?'EVEN':'1');setPlayResult(null);setSlotReels(['BELL','STAR','GIFT']);setRaceOutcome(null);setRaceAnimating(false);setRouletteAnimating(false);setRouletteOutcome(null);rouletteFinishRef.current=null;setRouletteRotation(0);}
+  function openGame(game){if(gameClosed)return;setActiveGame(game);setWager('100');setSelection(game.code==='frozen-roulette'?'RED':game.code==='odd-even'?'EVEN':'1');setPlayResult(null);setSlotReels(['BELL','STAR','GIFT']);setRaceOutcome(null);setRaceAnimating(false);setRouletteAnimating(false);setRouletteOutcome(null);rouletteFinishRef.current=null;setRouletteRotation(0);}
   async function logout(){await fetch('/api/auth/logout',{method:'POST'});setUser(null);}
 
   const result=playResult&&playResult.result;
@@ -218,8 +219,8 @@ export default function Home() {
       <div className="hero-foot"><span>★ 6 GAMES TO PLAY</span><span>★</span></div>
     </section>
 
-    <section className="section" id="games"><div className="section-heading"><div><p className="eyebrow">자유롭게 게임을 골라 보세요</p><h2>THE GAME <em>ROOM</em></h2></div><p></p></div>
-      <div className="game-grid">{games.map(g=><article className={'game-card '+g.color} key={g.no} role="button" tabIndex={0} aria-label={g.title+' 게임 열기'} onClick={()=>openGame(g)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGame(g);}}}><div className="game-card-top"><span>GAME NO. {g.no}</span><span>✦</span></div><div className="game-symbol">{g.code==='santas-slot'?'🎰':g.code==='cursed-gift'?'🎁':g.code==='frozen-roulette'?'🎡':g.code==='reindeer-race'?'🦌':g.code==='odd-even'?'🃏':'🕯️'}</div><div className="game-type">{g.type}</div><h3>{g.title}</h3><p>{g.desc}</p></article>)}</div>
+    <section className="section" id="games"><div className="section-heading"><div><p className="eyebrow">{gameClosed ? "THE CHRISTMAS SEASON HAS ENDED" : "자유롭게 게임을 골라 보세요"}</p><h2>{gameClosed ? <>UNTIL <em>NEXT CHRISTMAS</em></> : <>THE GAME <em>ROOM</em></>}</h2></div><p></p></div>
+      {gameClosed ? <div className="game-closed-card"><span className="game-closed-star">✦</span><h3>올해의 징글 잭팟은 여기까지!</h3><p>크리스마스 시즌이 종료되어 미니 게임 이용이 마감되었습니다.</p><small>THANK YOU FOR PLAYING · SEE YOU NEXT CHRISTMAS</small></div> : <div className="game-grid">{games.map(g=><article className={'game-card '+g.color} key={g.no} role="button" tabIndex={0} aria-label={g.title+' 게임 열기'} onClick={()=>openGame(g)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGame(g);}}}><div className="game-card-top"><span>GAME NO. {g.no}</span><span>✦</span></div><div className="game-symbol">{g.code==='santas-slot'?'🎰':g.code==='cursed-gift'?'🎁':g.code==='frozen-roulette'?'🎡':g.code==='reindeer-race'?'🦌':g.code==='odd-even'?'🃏':'🕯️'}</div><div className="game-type">{g.type}</div><h3>{g.title}</h3><p>{g.desc}</p></article>)}</div>}
     </section>
 
 
