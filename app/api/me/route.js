@@ -2,21 +2,19 @@ import { getSupabaseAdmin, getUserId, jsonError } from '@/lib/server';
 
 export async function GET() {
   try {
-    const id = await getUserId();
-    if (!id) return Response.json({ user: null });
+    const profileId = await getUserId();
+    if (!profileId) return Response.json({ user: null });
     const supabase = getSupabaseAdmin();
-    const { data: profile, error } = await supabase
-      .from('user_profiles').select('id,nickname,account_id,tokens')
-      .eq('id', id).single();
+    const { data: profile, error } = await supabase.from('rpg_profiles')
+      .select('id,band_nickname,faction,status,password_hash').eq('id', profileId).maybeSingle();
     if (error) throw error;
-
-    // Read the existing shared gacha wallet. Never use the legacy user_profiles.points field.
-    const { data: wallet, error: walletError } = await supabase
-      .from('point_wallets').select('balance').eq('account_id', profile.account_id).maybeSingle();
+    if (!profile || profile.status !== 'active' || !profile.password_hash) return Response.json({ user: null });
+    const { data: wallet, error: walletError } = await supabase.from('rpg_wallets')
+      .select('star_candy').eq('profile_id', profileId).maybeSingle();
     if (walletError) throw walletError;
-
-    return Response.json({ user: { nickname: profile.nickname, points: Number(wallet?.balance ?? 0) } });
+    return Response.json({ user: { nickname: profile.band_nickname, faction: profile.faction, points: Number(wallet?.star_candy ?? 0) } });
   } catch (error) {
-    return jsonError(error.message || '회원 정보를 불러오지 못했습니다.', 500);
+    console.error('Jingle profile lookup failed:', error);
+    return jsonError('포털 계정 정보를 불러오지 못했습니다.', 500);
   }
 }
