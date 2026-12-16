@@ -57,11 +57,9 @@ export async function POST(request) {
         return jsonError('촛불 라운드 정보가 올바르지 않습니다.');
       }
 
-      const { data: profile, error: profileError } = await supabase
-        .from('user_profiles').select('account_id').eq('id', profileId).single();
-      if (profileError || !profile?.account_id) return jsonError('회원 정보를 확인하지 못했습니다.', 401);
-
-      const idempotencyKey = `jingle:candle:${profile.account_id}:${requestId}`;
+      const { data: profile, error: profileError } = await supabase.from('rpg_profiles').select('id,status,password_hash').eq('id', profileId).maybeSingle();
+      if (profileError || !profile || profile.status !== 'active' || !profile.password_hash) return jsonError('포털 회원 정보를 확인하지 못했습니다.', 401);
+      const idempotencyKey = `jingle:candle:${profile.id}:${requestId}`;
       const { data, error } = await supabase.rpc('play_jingle_candle_step', {
         p_profile_id: profile.id,
         p_action: action,
@@ -71,7 +69,7 @@ export async function POST(request) {
         p_idempotency_key: idempotencyKey,
       });
       if (error) {
-        if (/포인트가 부족합니다/.test(error.message)) return jsonError(error.message, 409);
+        if (/별사탕이 부족합니다/.test(error.message)) return jsonError(error.message, 409);
         throw error;
       }
 
@@ -86,9 +84,8 @@ export async function POST(request) {
         resultLabel: getResultLabel(gameCode, { ...saved, status: saved?.status }),
       });
     }
-    const { data: profile, error: profileError } = await supabase
-      .from('user_profiles').select('account_id').eq('id', profileId).single();
-    if (profileError || !profile?.account_id) return jsonError('회원 정보를 확인하지 못했습니다.', 401);
+    const { data: profile, error: profileError } = await supabase.from('rpg_profiles').select('id,status,password_hash').eq('id', profileId).maybeSingle();
+    if (profileError || !profile || profile.status !== 'active' || !profile.password_hash) return jsonError('포털 회원 정보를 확인하지 못했습니다.', 401);
 
     const { payout, outcome } = resolveGame(gameCode, wager, body.selection);
     const idempotencyKey = `jingle:${profile.id}:${requestId}`;
@@ -101,7 +98,7 @@ export async function POST(request) {
       p_idempotency_key: idempotencyKey,
     });
     if (error) {
-      if (/포인트가 부족합니다/.test(error.message)) return jsonError(error.message, 409);
+        if (/별사탕이 부족합니다/.test(error.message)) return jsonError(error.message, 409);
       throw error;
     }
 
