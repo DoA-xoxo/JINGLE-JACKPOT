@@ -427,3 +427,10 @@ footer{background:#294638}
 
 /* Render the existing transparent burgundy logo in ivory white. */
 .hero-logo{filter:brightness(0) invert(1)}
+
+
+.game-closed-card{grid-column:1/-1;min-height:280px;padding:48px 24px;border:1px solid #e4d7c4;border-radius:18px;background:rgba(255,255,255,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#57272d}
+.game-closed-star{font-size:28px;color:#b18a50;margin-bottom:14px}
+.game-closed-card h3{font-family:Georgia,serif;font-size:clamp(22px,3vw,32px);font-weight:400;margin:0 0 14px}
+.game-closed-card p{font-size:13px;line-height:2;color:#8b7a68;margin:0 0 24px;letter-spacing:1px}
+.game-closed-card small{font-size:9px;letter-spacing:.16em;color:#a18765}
