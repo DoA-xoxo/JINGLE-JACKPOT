@@ -367,3 +367,46 @@ footer{background:#294638}
 .hero-copy{grid-column:1;max-width:760px}
 .hero-foot{grid-column:1}
 @media(max-width:850px){.hero{grid-template-columns:1fr}.hero-copy{grid-row:auto}}
+
+
+/* Mobile game cards: portrait 3:4 with clear spacing between number and icon */
+@media(max-width:760px){
+  .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .game-card{
+    aspect-ratio:3/4;
+    min-height:0;
+    height:auto;
+    padding:56px 14px 16px;
+    justify-content:flex-start;
+    align-items:stretch;
+    overflow:hidden;
+  }
+  .game-card-top{
+    top:17px;
+    left:14px;
+    right:14px;
+    min-height:16px;
+    line-height:1.4;
+    gap:8px;
+  }
+  .game-card .game-symbol{
+    flex:0 0 auto;
+    margin:12px auto 16px;
+    min-height:52px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:38px;
+    line-height:1.2;
+  }
+  .game-card .game-type{margin-top:0;font-size:8px;line-height:1.5}
+  .game-card h3{margin:10px 0 8px;font-size:clamp(14px,3.7vw,17px);line-height:1.35}
+  .game-card>p{font-size:10px;line-height:1.6;margin:0}
+}
+@media(max-width:380px){
+  .game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .game-card{display:flex;grid-template-columns:none;column-gap:0}
+  .game-card .game-symbol{font-size:34px;margin:10px auto 14px}
+  .game-card-top{grid-column:auto}
+  .game-card .game-type,.game-card h3,.game-card>p{grid-column:auto}
+}
