@@ -112,7 +112,7 @@ function RouletteWheel({ spinning, result, pocketIndex, rotation, onStopped }) {
 function Reindeer({ number, selected, winner, racing }) {
   return <div className={'reindeer-choice '+(selected?'selected ':'')+(winner?'winner ':'')+(racing?'racing':'')}>
     <span className="reindeer-emoji" role="img" aria-label={'순록 '+number}>🦌</span>
-    <b>{number===1?'RUDOLPH':'REINDEER '+number}</b><small>{payoutLabels[number-1]} PAYOUT</small>{winner&&<em>WINNER!</em>}
+    <b>{number===1?'루돌프':'순록 '+number}</b><small>{payoutLabels[number-1]} PAYOUT</small>{winner&&<em>WINNER!</em>}
   </div>;
 }
 
