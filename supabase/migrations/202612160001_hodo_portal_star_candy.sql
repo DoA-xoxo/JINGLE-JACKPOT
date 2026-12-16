@@ -31,7 +31,7 @@ DECLARE v_balance bigint;
 BEGIN
   IF p_profile_id IS NULL OR p_delta = 0 THEN RAISE EXCEPTION '회원과 별사탕 금액을 확인해 주세요.'; END IF;
   IF p_transaction_type NOT IN ('jingle_game_bet','jingle_game_payout') THEN RAISE EXCEPTION '잘못된 거래 유형입니다.'; END IF;
-  IF EXISTS (SELECT 1 FROM public.rpg_wallet_transactions WHERE description LIKE '[JINGLE:%' AND description = p_description) THEN
+  IF EXISTS (SELECT 1 FROM public.rpg_wallet_transactions WHERE profile_id = p_profile_id AND description LIKE '%' || '[JINGLE:' || p_idempotency_key || ']') THEN
     SELECT star_candy INTO v_balance FROM public.rpg_wallets WHERE profile_id=p_profile_id;
     RETURN jsonb_build_object('ok',true,'duplicate',true,'balance',coalesce(v_balance,0));
   END IF;
