@@ -8,7 +8,7 @@ ALTER TABLE public.rpg_wallet_transactions
   ADD CONSTRAINT rpg_wallet_transactions_transaction_type_check
   CHECK (transaction_type = ANY (ARRAY[
     'admin_grant'::text, 'admin_deduct'::text, 'shop_purchase'::text,
-    'advent_reward'::text, 'quiz_reward'::text, 'faction_contribution'::text,
+    'advent_reward'::text, 'quiz_reward'::text, 'lottery_reward'::text, 'faction_contribution'::text,
     'faction_sabotage'::text, 'jingle_game_bet'::text, 'jingle_game_payout'::text
   ]));
 
