@@ -242,7 +242,7 @@ export default function Home() {
         <div className="candle-row">{[1,2,3,4,5].map(n=><CandleArt key={n} lit={n<=candleStage} active={playing&&n===candleStage+1}/>)}</div>
         {result&&<div className="candle-status">
           {result.status==='active'&&<><strong>{candleStage} 번째 촛불이 켜졌어요!</strong><p>지금 멈추면 {({1:'1.15',2:'1.45',3:'1.85',4:'2.4',5:'3'})[candleStage]} 배를 받을 수 있어요.</p></>}
-          {result.status==='lost'&&<><strong>촛불이 꺼졌어요…</strong><p>이번 라운드 당첨금은 0 P입니다.</p></>}
+          {result.status==='lost'&&<><strong>촛불이 꺼졌어요…</strong><p>이번 라운드 당첨 별사탕은 0개예요.</p></>}
           {result.status==='completed'&&<><strong>촛불 도전을 마쳤어요!</strong><p>별사탕 {Number(result.payout||0).toLocaleString()} 지급 완료</p></>}
         </div>}
       </div>}
@@ -257,7 +257,6 @@ export default function Home() {
           result.status==='active' ? <div className="candle-actions"><button type="button" className="modal-submit secondary-game-btn" onClick={()=>candleAction('stop')} disabled={playing}>STOP & COLLECT</button><button type="button" className="modal-submit" onClick={()=>candleAction('continue')} disabled={playing}>{playing?'THE FLAME IS FLICKERING...':candleStage===4?'LIGHT THE FINAL CANDLE':'LIGHT THE NEXT CANDLE'}</button></div> : null
         ) : <button className="modal-submit" disabled={playing||!wager||Number(wager)<1}>{playing?'THE MAGIC IS HAPPENING...':'LIGHT THE FIRST CANDLE'}</button>
       ) : <button className="modal-submit" disabled={playing||!wager||Number(wager)<1}>{playing?'THE MAGIC IS HAPPENING...':'PLAY NOW'}</button>}
-      {activeGame.code==='last-candle'&&!result&&<button className="modal-submit" disabled={playing||!wager||Number(wager)<1}>{playing?'THE MAGIC IS HAPPENING...':'LIGHT THE FIRST CANDLE'}</button>}
       <p className="auth-note">당첨금은 원금을 포함한 지급액입니다. 가상 포인트는 현금 가치가 없습니다.</p>
     </form></div>}
 
