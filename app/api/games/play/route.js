@@ -63,7 +63,7 @@ export async function POST(request) {
 
       const idempotencyKey = `jingle:candle:${profile.account_id}:${requestId}`;
       const { data, error } = await supabase.rpc('play_jingle_candle_step', {
-        p_account_id: profile.account_id,
+        p_profile_id: profile.id,
         p_action: action,
         p_session_id: sessionId,
         p_wager: candleWager?.toString() ?? '0',
@@ -91,9 +91,9 @@ export async function POST(request) {
     if (profileError || !profile?.account_id) return jsonError('회원 정보를 확인하지 못했습니다.', 401);
 
     const { payout, outcome } = resolveGame(gameCode, wager, body.selection);
-    const idempotencyKey = `jingle:${profile.account_id}:${requestId}`;
+    const idempotencyKey = `jingle:${profile.id}:${requestId}`;
     const { data, error } = await supabase.rpc('play_jingle_game', {
-      p_account_id: profile.account_id,
+      p_profile_id: profile.id,
       p_game_code: gameCode,
       p_wager: wager.toString(),
       p_payout: payout.toString(),
