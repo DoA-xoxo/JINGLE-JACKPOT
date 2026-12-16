@@ -1,6 +1,7 @@
 import { randomInt, randomUUID } from 'node:crypto';
 import { getSupabaseAdmin, getUserId, jsonError } from '@/lib/server';
 import { resolveGame } from '@/lib/game-engine';
+import { isGameClosed } from '@/lib/season';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -19,6 +20,7 @@ function getResultLabel(gameCode, outcome) {
 
 export async function POST(request) {
   try {
+    if (isGameClosed()) return jsonError('크리스마스 시즌이 종료되어 미니 게임 이용이 마감되었습니다.', 403);
     const profileId = await getUserId();
     if (!profileId) return jsonError('로그인이 필요합니다.', 401);
 
