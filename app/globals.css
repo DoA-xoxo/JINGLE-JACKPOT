@@ -278,3 +278,85 @@
 .odd-even-choice small{display:block;margin-top:4px;font:9px 'DM Mono',monospace;letter-spacing:1.5px;color:#9b783f}
 .odd-even-choice.selected{background:#742b35;color:#f4eddf;border-color:#742b35;outline:3px solid #d4b16e;outline-offset:2px}
 .odd-even-choice:disabled{cursor:default;opacity:.75}
+
+
+/* HODO Portal-inspired responsive interface */
+:root{--wine:#81272e;--wine-dark:#5d1d25;--cream:#f7f0e5;--paper:#fffaf2;--green:#294638;--gold:#b18a50;--ink:#342820}
+body{background:#f7f0e5;color:#342820}
+.site-shell{max-width:1180px;background:#f7f0e5}
+.topline{height:28px;background:#294638;color:#f7f0e5;font-size:9px;letter-spacing:1px}
+.header{height:auto;min-height:82px;padding:14px clamp(16px,4vw,48px);gap:18px;background:#f7f0e5;border-bottom:1px solid #e2d6c4}
+.wordmark{font-size:22px}
+.wordmark-small{font-size:8px;letter-spacing:1.5px}
+.header nav{gap:clamp(12px,2.5vw,28px)}
+.header nav a{font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:600;letter-spacing:0;color:#55463b}
+.balance{font-family:'Noto Sans KR',sans-serif;font-size:11px;color:#66584b}
+.balance b{font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--wine)}
+.login-btn{border:1px solid var(--wine);border-radius:2px;color:var(--wine);font-family:'Noto Sans KR',sans-serif;font-size:11px;font-weight:700;letter-spacing:0;padding:10px 14px}
+.hero{min-height:440px;padding:58px clamp(22px,7vw,88px) 24px;background:#81272e}
+.hero h1{font-size:clamp(48px,6.4vw,78px);letter-spacing:-2px}
+.hero-desc{font-size:13px}
+.cta{border-radius:2px;font-family:'Noto Sans KR',sans-serif;font-weight:700;letter-spacing:0}
+.section,.hall{padding:64px clamp(18px,5vw,64px);background:#f7f0e5}
+.section-heading h2,.hall h2{font-family:'Noto Serif KR',serif;font-size:clamp(26px,4vw,38px);letter-spacing:-1px}
+.section-heading>p{font-size:12px;color:#77695d}
+.game-grid{gap:14px}
+.game-card{min-height:245px;padding:22px;background:#fffaf2;border:1px solid #e2d6c4;border-radius:3px;box-shadow:0 3px 12px #51351a0a}
+.game-card-top,.game-type{font-size:9px}
+.game-symbol{font-size:42px}
+.game-card h3{font-family:'Noto Serif KR',serif;font-size:20px;color:#81272e}
+.game-card p{font-size:11px;line-height:1.8;color:#76695d}
+.ranking-grid article{background:#fffaf2;border:1px solid #e2d6c4;border-radius:3px}
+.ranking-grid h3{font-family:'Noto Serif KR',serif}
+footer{background:#294638}
+.auth-modal{border-radius:3px;background:#fffaf2;border-color:#d7c6a8}
+.auth-modal h2{font-family:'Noto Serif KR',serif}
+.modal-submit{border-radius:2px;background:#81272e;font-family:'Noto Sans KR',sans-serif;letter-spacing:0;font-weight:700}
+.game-modal{width:min(100%,620px);border-radius:3px}
+.game-art-panel{background:#f1e8da;border-color:#e0d1b8;border-radius:3px}
+.play-result{border-radius:3px;background:#f7f0e5;border-color:#d8c6a6}
+.game-rule-note{background:#f7f0e5;border-color:#e2d6c4}
+@media(max-width:760px){
+ .topline{padding:0 12px;font-size:7px;letter-spacing:.4px}
+ .header{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 14px}
+ .wordmark{align-items:flex-start;font-size:18px}
+ .header nav{grid-column:1/-1;order:3;display:flex;justify-content:flex-start;gap:0;border-top:1px solid #e2d6c4;padding-top:10px}
+ .header nav a{flex:1;text-align:center;padding:6px 3px}
+ .account{gap:7px;justify-self:end}
+ .balance{text-align:right;font-size:10px}
+ .balance b{font-size:12px}
+ .login-btn{padding:9px 10px;font-size:10px}
+ .hero{min-height:0;padding:34px 20px 20px;grid-template-columns:1fr;gap:8px}
+ .hero-art{height:235px;grid-row:1}
+ .poster{width:170px;height:220px}
+ .poster strong{font-size:43px}
+ .seal{transform:scale(.8)}
+ .hero-copy{grid-row:2}
+ .hero h1{font-size:clamp(48px,13vw,66px);line-height:.95}
+ .hero-desc{font-size:12px;line-height:1.9;margin:18px 0}
+ .hero-foot{margin-top:25px;gap:12px;flex-wrap:wrap;font-size:7px}
+ .section,.hall{padding:42px 16px}
+ .section-heading{display:block;margin-bottom:20px}
+ .section-heading>p{margin-top:8px}
+ .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .game-card{min-height:0;padding:14px 12px}
+ .game-card-top{font-size:7px}
+ .game-symbol{font-size:34px;margin:14px 0}
+ .game-type{font-size:7px}
+ .game-card h3{font-size:15px;line-height:1.4}
+ .game-card p{font-size:10px;line-height:1.65}
+ .ranking-grid article{padding:15px;gap:10px}
+ .ranking-grid h3{font-size:14px}
+ .ranking-grid p{font-size:10px}
+ .auth-modal{padding:30px 20px}
+ .game-modal{width:100%;max-height:calc(100svh - 20px);padding:30px 16px 20px}
+ .modal-backdrop{padding:10px;align-items:end}
+ .game-art-panel{padding:12px 8px;margin:12px 0 16px}
+ .gift-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .gift-choice svg{max-width:58px}
+ .reindeer-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .candle-actions{grid-template-columns:1fr}
+ .auth-modal input,.auth-modal select{min-height:46px;font-size:16px}
+ .modal-submit{min-height:48px}
+}
+@media(max-width:380px){.game-grid{grid-template-columns:1fr}.game-card{display:grid;grid-template-columns:56px 1fr;column-gap:10px;align-items:center}.game-card-top{grid-column:1/-1}.game-symbol{grid-row:2/5;margin:4px 0}.game-type,.game-card h3,.game-card p{grid-column:2}.game-card h3{margin:2px 0}.game-card p{margin:0}}
