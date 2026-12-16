@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 
 const games = [
-  { no:'01', title:'산타의 슬롯머신', type:'THE CLASSIC', desc:'세 개의 릴이 멈추는 순간, 산타의 선물이 결정돼요.', rule:'세 그림 일치 8 배 · 두 그림 일치 1.2 배 · 그 외 0 배', color:'red', code:'santas-slot' },
-  { no:'02', title:'수수께끼 선물상자', type:'MYSTERY BOX', desc:'다섯 개의 선물 상자 중 행운이 숨은 상자를 골라 보세요.', rule:'잭팟 2.5 배 · 행운 1.5 배 · 작은 선물 1 배 · 꽝 0.5 배', color:'green', code:'cursed-gift' },
+  { no:'01', title:'산타의 슬롯머신', type:'THE CLASSIC', desc:'잭팟을 터뜨려 봅시다.', rule:'세 그림 일치 8 배 · 두 그림 일치 1.2 배 · 그 외 0 배', color:'red', code:'santas-slot' },
+  { no:'02', title:'수수께끼 선물상자', type:'MYSTERY BOX', desc:'받고 싶은 선물을 골라 보세요.', rule:'잭팟 2.5 배 · 행운 1.5 배 · 작은 선물 1 배 · 꽝 0.5 배', color:'green', code:'cursed-gift' },
   { no:'03', title:'크리스마스 룰렛', type:'SPIN & WIN', desc:'원하는 색에 포인트를 걸고 룰렛을 돌려 보세요.', rule:'RED 1.8 배 · GREEN 2.2 배 · GOLD 10 배', color:'gold', code:'frozen-roulette' },
   { no:'04', title:'순록 경주', type:'RACE GAME', desc:'네 마리 순록 중 우승할 주자를 선택하세요.', rule:'우승 확률 40 % / 30 % / 20 % / 10 % · 배당 2.2 / 3 / 4.5 / 8 배', color:'green', code:'reindeer-race' },
-  { no:'05', title:'마지막 촛불', type:'RISK OR STOP', desc:'촛불을 하나씩 밝혀 보세요. 멈출지, 다음 촛불에 도전할지는 당신의 선택!', rule:'촛불마다 성공 확률 80 % · 최대 다섯 번 · 성공 단계에 따라 배당 증가', color:'red', code:'last-candle' },
-  { no:'06', title:'홀 & 짝', type:'GUESS THE NUMBER', desc:'뒤집힌 카드에 숨겨진 숫자가 홀수일지 짝수일지 맞혀 보세요.', rule:'정답이면 베팅 포인트의 2 배 지급 · 오답이면 베팅 포인트 전액 소멸', color:'gold', code:'odd-even' },
+  { no:'05', title:'마지막 촛불', type:'RISK OR STOP', desc:'촛불을 하나씩 밝혀 운을 시험해 보세요.', rule:'촛불마다 성공 확률 80 % · 최대 다섯 번 · 성공 단계에 따라 배당 증가', color:'red', code:'last-candle' },
+  { no:'06', title:'홀 & 짝', type:'GUESS THE NUMBER', desc:'카드의 숫자가 홀수일까 짝수일까.', rule:'정답이면 베팅 포인트의 2 배 지급 · 오답이면 베팅 포인트 전액 소멸', color:'gold', code:'odd-even' },
 ];
 const slotIcons = { BELL:'🔔', STAR:'⭐', TREE:'🎄', GIFT:'🎁', CANDY:'🍬' };
 const payoutLabels = ['×2.2','×3','×4.5','×8'];
