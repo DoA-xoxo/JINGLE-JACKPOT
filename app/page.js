@@ -210,7 +210,7 @@ export default function Home() {
     <header className="header">
       <a className="wordmark" href="#"><span className="wordmark-small">THE MOST WONDERFUL</span><span>JINGLE <i>✦</i> JACKPOT!</span><span className="wordmark-small">CHRISTMAS GAME PARLOUR</span></a>
       <nav><a href="#games">게임</a><a href="#rankings">명예의 전당</a></nav>
-      <div className="account">{user?<><span className="balance">{user.nickname}<b>별사탕 {Number(user.points||0).toLocaleString()}</b></span><button className="login-btn" onClick={logout}>LOG OUT</button></>:<button className="login-btn" onClick={()=>{setAuthOpen(true);}}>PORTAL LOGIN</button>}</div>
+      <div className="account">{user?<><span className="balance">{user.nickname}<b>✷ {Number(user.points||0).toLocaleString()}</b></span><button className="login-btn" onClick={logout}>LOG OUT</button></>:<button className="login-btn" onClick={()=>{setAuthOpen(true);}}>PORTAL LOGIN</button>}</div>
     </header>
 
     <section className="hero">
@@ -225,7 +225,7 @@ export default function Home() {
 
 
 
-    <section className="hall" id="rankings"><p className="eyebrow">A PLACE FOR THE LUCKIEST</p><h2>HALL OF <em>FAME</em></h2><div className="ranking-grid cumulative-ranking"><article><span className="rank-icon">♛</span><div><small>LUCKY STAR</small><h3>CUMULATIVE WINNINGS</h3><p>누적 당첨금 랭킹</p>{boards.luckyStar&&boards.luckyStar.slice(0,10).map((x,i)=><p key={x.nickname}>{i+1}. {x.nickname} · 별사탕 {Number(x.winnings).toLocaleString()}</p>)}</div><b>{boards.luckyStar&&boards.luckyStar.length?'TOP 10':'—'}</b></article></div></section>
+    <section className="hall" id="rankings"><p className="eyebrow">A PLACE FOR THE LUCKIEST</p><h2>HALL OF <em>FAME</em></h2><div className="ranking-grid cumulative-ranking"><article><span className="rank-icon">♛</span><div><small>LUCKY STAR</small><h3>CUMULATIVE WINNINGS</h3><p>누적 당첨금 랭킹</p>{boards.luckyStar&&boards.luckyStar.slice(0,10).map((x,i)=><p key={x.nickname}>{i+1}. {x.nickname} · ✷ {Number(x.winnings).toLocaleString()}</p>)}</div><b>{boards.luckyStar&&boards.luckyStar.length?'TOP 10':'—'}</b></article></div></section>
     <footer><div className="footer-mark">JINGLE <i>✦</i> JACKPOT!</div><p>A LITTLE CHRISTMAS, A LOT OF LUCK!</p><small>ⓒ胡桃劇場</small></footer>
 
     {activeGame&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget&&!playing)setActiveGame(null);}}><form className="auth-modal game-modal" onSubmit={activeGame.code==='last-candle'?e=>{e.preventDefault();candleAction('start');}:playGame}>
@@ -250,8 +250,8 @@ export default function Home() {
       {activeGame.code!=='last-candle'&&<label>베팅할 별사탕<input inputMode="numeric" pattern="[0-9]*" value={wager} onChange={e=>setWager(e.target.value.replace(/[^0-9]/g,''))} required/></label>}
       {activeGame.code==='last-candle'&&!result&&<label>베팅할 별사탕<input inputMode="numeric" pattern="[0-9]*" value={wager} onChange={e=>setWager(e.target.value.replace(/[^0-9]/g,''))} required/></label>}
       {playResult&&playResult.error&&<p className="form-message">{playResult.error}</p>}
-      {activeGame.code!=='last-candle'&&result&&<div className="play-result"><strong>{playResult.resultLabel}</strong><p>베팅 별사탕 {Number(result.wager).toLocaleString()} · 당첨 별사탕 {Number(result.payout).toLocaleString()}</p><p>보유 별사탕 {Number(result.balance).toLocaleString()}</p></div>}
-      {activeGame.code==='last-candle'&&result&&result.status!=='active'&&<div className="play-result"><strong>{playResult.resultLabel}</strong><p>베팅 별사탕 {Number(result.wager).toLocaleString()} · 당첨 별사탕 {Number(result.payout||0).toLocaleString()}</p><p>보유 별사탕 {Number(result.balance).toLocaleString()}</p><button type="button" className="secondary-game-btn" onClick={()=>setPlayResult(null)}>PLAY AGAIN</button></div>}
+      {activeGame.code!=='last-candle'&&result&&<div className="play-result"><strong>{playResult.resultLabel}</strong><p>베팅 ✷ {Number(result.wager).toLocaleString()} · 당첨 ✷ {Number(result.payout).toLocaleString()}</p><p>보유 ✷ {Number(result.balance).toLocaleString()}</p></div>}
+      {activeGame.code==='last-candle'&&result&&result.status!=='active'&&<div className="play-result"><strong>{playResult.resultLabel}</strong><p>베팅 ✷ {Number(result.wager).toLocaleString()} · 당첨 ✷ {Number(result.payout||0).toLocaleString()}</p><p>보유 ✷ {Number(result.balance).toLocaleString()}</p><button type="button" className="secondary-game-btn" onClick={()=>setPlayResult(null)}>PLAY AGAIN</button></div>}
       {activeGame.code==='last-candle' ? (
         result ? (
           result.status==='active' ? <div className="candle-actions"><button type="button" className="modal-submit secondary-game-btn" onClick={()=>candleAction('stop')} disabled={playing}>STOP & COLLECT</button><button type="button" className="modal-submit" onClick={()=>candleAction('continue')} disabled={playing}>{playing?'THE FLAME IS FLICKERING...':candleStage===4?'LIGHT THE FINAL CANDLE':'LIGHT THE NEXT CANDLE'}</button></div> : null
