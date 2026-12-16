@@ -193,7 +193,7 @@ export default function Home() {
   }
 
   async function candleAction(action){
-    if(!user){setActiveGame(null);setMode('login');setAuthOpen(true);return;}
+    if(!user){setActiveGame(null);setAuthOpen(true);return;}
     setPlaying(true);
     try{await postGame({gameCode:'last-candle',action,wager:action==='start'?wager:undefined,sessionId:playResult&&playResult.result&&playResult.result.sessionId,requestId:crypto.randomUUID()});}
     catch(err){setPlayResult({error:err.message});}finally{setPlaying(false);}
@@ -210,7 +210,7 @@ export default function Home() {
     <header className="header">
       <a className="wordmark" href="#"><span className="wordmark-small">THE MOST WONDERFUL</span><span>JINGLE <i>✦</i> JACKPOT!</span><span className="wordmark-small">CHRISTMAS GAME PARLOUR</span></a>
       <nav><a href="#games">THE GAMES</a><a href="#lottery">CHRISTMAS LOTTERY</a><a href="#rankings">HALL OF FAME</a></nav>
-      <div className="account">{user?<><span className="balance">{user.nickname}<b>{Number(user.points||0).toLocaleString()} P</b></span><button className="login-btn" onClick={logout}>LOG OUT</button></>:<button className="login-btn" onClick={()=>{setMode('login');setAuthOpen(true);}}>PORTAL LOGIN</button>}</div>
+      <div className="account">{user?<><span className="balance">{user.nickname}<b>{Number(user.points||0).toLocaleString()} ✷</b></span><button className="login-btn" onClick={logout}>LOG OUT</button></>:<button className="login-btn" onClick={()=>{setAuthOpen(true);}}>PORTAL LOGIN</button>}</div>
     </header>
 
     <section className="hero">
@@ -225,7 +225,7 @@ export default function Home() {
 
     <section className="events-section lottery-section" id="lottery"><div className="lottery-copy"><p className="eyebrow">ONLY THIS SEASON</p><h2>CHRISTMAS <em>LOTTERY</em></h2><p>크리스마스 시즌에 찾아오는 단 하나의 특별 추첨.</p><span className="coming">COMING SOON</span></div><div className="lottery-ticket"><span>✦ THE CHRISTMAS DRAW ✦</span><strong>LUCKY<br/>NUMBER</strong><i>NO. 1225</i><small>ONE TICKET · ONE WISH</small></div></section>
 
-    <section className="hall" id="rankings"><p className="eyebrow">A PLACE FOR THE LUCKIEST</p><h2>HALL OF <em>FAME</em></h2><div className="ranking-grid cumulative-ranking"><article><span className="rank-icon">♛</span><div><small>LUCKY STAR</small><h3>CUMULATIVE WINNINGS</h3><p>누적 당첨금 랭킹</p>{boards.luckyStar&&boards.luckyStar.slice(0,10).map((x,i)=><p key={x.nickname}>{i+1}. {x.nickname} · {Number(x.winnings).toLocaleString()} P</p>)}</div><b>{boards.luckyStar&&boards.luckyStar.length?'TOP 10':'—'}</b></article></div></section>
+    <section className="hall" id="rankings"><p className="eyebrow">A PLACE FOR THE LUCKIEST</p><h2>HALL OF <em>FAME</em></h2><div className="ranking-grid cumulative-ranking"><article><span className="rank-icon">♛</span><div><small>LUCKY STAR</small><h3>CUMULATIVE WINNINGS</h3><p>누적 당첨금 랭킹</p>{boards.luckyStar&&boards.luckyStar.slice(0,10).map((x,i)=><p key={x.nickname}>{i+1}. {x.nickname} · {Number(x.winnings).toLocaleString()} ✷</p>)}</div><b>{boards.luckyStar&&boards.luckyStar.length?'TOP 10':'—'}</b></article></div></section>
     <footer><div className="footer-mark">JINGLE <i>✦</i> JACKPOT!</div><p>A LITTLE CHRISTMAS, A LOT OF LUCK!</p><small>ⓒ胡桃劇場</small></footer>
 
     {activeGame&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget&&!playing)setActiveGame(null);}}><form className="auth-modal game-modal" onSubmit={activeGame.code==='last-candle'?e=>{e.preventDefault();candleAction('start');}:playGame}>
@@ -243,20 +243,20 @@ export default function Home() {
         {result&&<div className="candle-status">
           {result.status==='active'&&<><strong>{candleStage} 번째 촛불이 켜졌어요!</strong><p>지금 멈추면 {({1:'1.15',2:'1.45',3:'1.85',4:'2.4',5:'3'})[candleStage]} 배를 받을 수 있어요.</p></>}
           {result.status==='lost'&&<><strong>촛불이 꺼졌어요…</strong><p>이번 라운드 당첨금은 0 P입니다.</p></>}
-          {result.status==='completed'&&<><strong>촛불 도전을 마쳤어요!</strong><p>{Number(result.payout||0).toLocaleString()} P 지급 완료</p></>}
+          {result.status==='completed'&&<><strong>촛불 도전을 마쳤어요!</strong><p>{Number(result.payout||0).toLocaleString()} ✷ 지급 완료</p></>}
         </div>}
       </div>}
 
-      {activeGame.code!=='last-candle'&&<label>YOUR WAGER (P)<input inputMode="numeric" pattern="[0-9]*" value={wager} onChange={e=>setWager(e.target.value.replace(/[^0-9]/g,''))} required/></label>}
+      {activeGame.code!=='last-candle'&&<label>YOUR WAGER (✷)<input inputMode="numeric" pattern="[0-9]*" value={wager} onChange={e=>setWager(e.target.value.replace(/[^0-9]/g,''))} required/></label>}
       {activeGame.code==='last-candle'&&!result&&<label>YOUR WAGER (P)<input inputMode="numeric" pattern="[0-9]*" value={wager} onChange={e=>setWager(e.target.value.replace(/[^0-9]/g,''))} required/></label>}
       {playResult&&playResult.error&&<p className="form-message">{playResult.error}</p>}
-      {activeGame.code!=='last-candle'&&result&&<div className="play-result"><strong>{playResult.resultLabel}</strong><p>BET {Number(result.wager).toLocaleString()} P · PRIZE {Number(result.payout).toLocaleString()} P</p><p>NEW BALANCE {Number(result.balance).toLocaleString()} P</p></div>}
+      {activeGame.code!=='last-candle'&&result&&<div className="play-result"><strong>{playResult.resultLabel}</strong><p>BET {Number(result.wager).toLocaleString()} ✷ · PRIZE {Number(result.payout).toLocaleString()} P</p><p>NEW BALANCE {Number(result.balance).toLocaleString()} ✷</p></div>}
       {activeGame.code==='last-candle'&&result&&result.status!=='active'&&<div className="play-result"><strong>{playResult.resultLabel}</strong><p>BET {Number(result.wager).toLocaleString()} P · PRIZE {Number(result.payout||0).toLocaleString()} P</p><p>NEW BALANCE {Number(result.balance).toLocaleString()} P</p><button type="button" className="secondary-game-btn" onClick={()=>setPlayResult(null)}>PLAY AGAIN</button></div>}
       {activeGame.code==='last-candle'?(result?(result.status==='active'?<div className="candle-actions"><button type="button" className="modal-submit secondary-game-btn" onClick={()=>candleAction('stop')} disabled={playing}>STOP & COLLECT</button><button type="button" className="modal-submit" onClick={()=>candleAction('continue')} disabled={playing}>{playing?'THE FLAME IS FLICKERING...':candleStage===4?'LIGHT THE FINAL CANDLE':'LIGHT THE NEXT CANDLE'}</button></div>:null):<button className="modal-submit" disabled={playing||!wager||Number(wager)<1}>{playing?'THE MAGIC IS HAPPENING...':'PLAY NOW'}</button>}
       {activeGame.code==='last-candle'&&!result&&<button className="modal-submit" disabled={playing||!wager||Number(wager)<1}>{playing?'THE MAGIC IS HAPPENING...':'LIGHT THE FIRST CANDLE'}</button>}
       <p className="auth-note">당첨금은 원금을 포함한 지급액입니다. 가상 포인트는 현금 가치가 없습니다.</p>
     </form></div>}
 
-    {authOpen&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget){setAuthOpen(false);setMessage('');}}}><form className="auth-modal" onSubmit={submitAuth}><button type="button" className="modal-close" onClick={()=>{setAuthOpen(false);setMessage('');}}>×</button><p className="eyebrow">WELCOME TO THE PARLOUR</p><h2>GOOD TO SEE YOU.</h2><p className="auth-note">HODO 포털 계정으로 로그인해 주세요.</p><label>NICKNAME<input value={nickname} onChange={e=>setNickname(e.target.value)} maxLength={20} autoComplete="username" required/></label><label>PASSWORD<input type="password" value={password} onChange={e=>setPassword(e.target.value)} maxLength={128} autoComplete="current-password" required/></label>{message&&<p className="form-message">{message}</p>}<button className="modal-submit" disabled={busy}>{busy?'PLEASE WAIT...':mode==='login'?'LET ME IN':'CREATE ACCOUNT'}</button></form></div>}
+    {authOpen&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget){setAuthOpen(false);setMessage('');}}}><form className="auth-modal" onSubmit={submitAuth}><button type="button" className="modal-close" onClick={()=>{setAuthOpen(false);setMessage('');}}>×</button><p className="eyebrow">WELCOME TO THE PARLOUR</p><h2>GOOD TO SEE YOU.</h2><p className="auth-note">HODO 포털 계정으로 로그인해 주세요.</p><label>NICKNAME<input value={nickname} onChange={e=>setNickname(e.target.value)} maxLength={20} autoComplete="username" required/></label><label>PASSWORD<input type="password" value={password} onChange={e=>setPassword(e.target.value)} maxLength={128} autoComplete="current-password" required/></label>{message&&<p className="form-message">{message}</p>}<button className="modal-submit" disabled={busy}>{busy?'PLEASE WAIT...':'PORTAL LOGIN'}</button></form></div>}
   </main>;
 }
