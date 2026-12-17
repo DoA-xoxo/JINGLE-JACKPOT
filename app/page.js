@@ -9,7 +9,7 @@ const games = [
   { no:'03', title:'크리스마스 룰렛', type:'SPIN & WIN', desc:'원하는 색에 포인트를 걸고 룰렛을 돌려 보세요.', rule:'RED 1.8 배 · GREEN 2.2 배 · GOLD 10 배', color:'gold', code:'frozen-roulette' },
   { no:'04', title:'순록 경주', type:'RACE GAME', desc:'네 마리 순록 중 우승할 주자를 선택하세요.', rule:'우승 확률 40 % / 30 % / 20 % / 10 % · 배당 2.2 / 3 / 4.5 / 8 배', color:'green', code:'reindeer-race' },
   { no:'05', title:'마지막 촛불', type:'RISK OR STOP', desc:'촛불을 하나씩 밝혀 운을 시험해 보세요.', rule:'촛불마다 성공 확률 80 % · 최대 다섯 번 · 성공 단계에 따라 배당 증가', color:'red', code:'last-candle' },
-  { no:'06', title:'홀 & 짝', type:'GUESS THE NUMBER', desc:'카드의 숫자가 홀수일까 짝수일까.', rule:'정답이면 베팅 포인트의 1.9 배 지급 · 오답이면 베팅 포인트 전액 소멸', color:'gold', code:'odd-even' },
+  { no:'06', title:'홀 & 짝', type:'GUESS THE NUMBER', desc:'카드의 숫자가 홀수일까 짝수일까.', rule:'정답이면 베팅 포인트의 1.5 배 지급 · 오답이면 베팅 포인트 전액 소멸', color:'gold', code:'odd-even' },
 ];
 const slotIcons = { BELL:'🔔', STAR:'⭐', TREE:'🎄', GIFT:'🎁', CANDY:'🍬' };
 const payoutLabels = ['×2.2','×3','×4.5','×8'];
