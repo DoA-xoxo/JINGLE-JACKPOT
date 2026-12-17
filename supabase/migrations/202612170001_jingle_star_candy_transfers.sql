@@ -145,8 +145,8 @@ BEGIN
 
   INSERT INTO public.rpg_wallet_transactions(profile_id, amount, balance_after, transaction_type, description)
   VALUES
-    (p_sender_profile_id, -p_amount, v_sender_balance, 'transfer_sent',
-      'JINGLE JACKPOT 별사탕 양도 · 받는 사람: ' || v_recipient.band_nickname || ' · 양도 ' || p_amount || '개'),
+    (p_sender_profile_id, -v_received, v_sender_balance + v_fee, 'transfer_sent',
+      'JINGLE JACKPOT 별사탕 양도 · 받는 사람: ' || v_recipient.band_nickname || ' · 수령액 ' || v_received || '개'),
     (p_recipient_profile_id, v_received, v_recipient_balance, 'transfer_received',
       'JINGLE JACKPOT 별사탕 수령 · 보내는 사람: ' || v_sender.band_nickname || ' · 수령 ' || v_received || '개'),
     (p_sender_profile_id, -v_fee, v_sender_balance, 'transfer_fee',
