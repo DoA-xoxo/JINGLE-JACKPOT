@@ -137,7 +137,7 @@ export default function Home() {
 
   async function refreshUser(){const res=await fetch('/api/me',{cache:'no-store'});const data=await res.json();setUser(data.user||null);setGameClosed(data.gameClosed===true || isGameClosed());}
   function refreshBoards(){fetch('/api/leaderboards',{cache:'no-store'}).then(r=>r.json()).then(setBoards).catch(()=>{});}
-  useEffect(()=>{refreshUser().catch(()=>{});refreshBoards();const closeCheck=setInterval(()=>{if(isGameClosed()){setGameClosed(true);setActiveGame(null);}},15000);return ()=>clearInterval(closeCheck);},[]);
+  useEffect(()=>{refreshUser().catch(()=>{});refreshBoards();const closeCheck=setInterval(()=>{const closed=isGameClosed();setGameClosed(closed);if(closed)setActiveGame(null);},15000);return ()=>clearInterval(closeCheck);},[]);
 
   async function submitAuth(e){
     e.preventDefault();setBusy(true);setMessage('');
@@ -202,6 +202,8 @@ export default function Home() {
 
   function openGame(game){if(gameClosed)return;setActiveGame(game);setWager('100');setSelection(game.code==='frozen-roulette'?'RED':game.code==='odd-even'?'EVEN':'1');setPlayResult(null);setSlotReels(['BELL','STAR','GIFT']);setRaceOutcome(null);setRaceAnimating(false);setRouletteAnimating(false);setRouletteOutcome(null);rouletteFinishRef.current=null;setRouletteRotation(0);}
   async function logout(){await fetch('/api/auth/logout',{method:'POST'});setUser(null);}
+
+  if (gameClosed) return <main className="site-shell"><section className="section" style={{minHeight:'100vh',display:'flex',alignItems:'center',justifyContent:'center'}}><div className="game-closed-card" style={{width:'100%',maxWidth:'720px'}}><span className="game-closed-star">✦</span><h3>오늘의 징글 잭팟은 잠시 쉬어갑니다.</h3><p>현재는 운영 시간이 아닙니다.<br/>매일 오후 8시부터 자정까지 다시 만나요!</p><small>OPEN DAILY · 20:00 — 00:00 KST</small></div></section></main>;
 
   const result=playResult&&playResult.result;
   const candleStage=result&&result.stage?result.stage:0;
