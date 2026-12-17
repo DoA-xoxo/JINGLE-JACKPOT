@@ -1,10 +1,12 @@
 import { getSupabaseAdmin, getUserId, jsonError } from '@/lib/server';
+import { isGameClosed } from '@/lib/season';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function POST(request) {
   try {
+    if (isGameClosed()) return jsonError('현재는 운영 시간이 아닙니다. 매일 오후 8시부터 자정까지 이용할 수 있습니다.', 403);
     const senderId = await getUserId();
     if (!senderId) return jsonError('로그인이 필요합니다.', 401);
 
