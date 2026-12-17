@@ -134,7 +134,6 @@ export default function Home() {
   const [playing,setPlaying]=useState(false), [playResult,setPlayResult]=useState(null), [slotReels,setSlotReels]=useState(['BELL','STAR','GIFT']), [raceOutcome,setRaceOutcome]=useState(null), [raceAnimating,setRaceAnimating]=useState(false), [rouletteRotation,setRouletteRotation]=useState(0), [rouletteAnimating,setRouletteAnimating]=useState(false), [rouletteOutcome,setRouletteOutcome]=useState(null);
   const rouletteFinishRef=useRef(null);
   const [boards,setBoards]=useState({luckyStar:[],biggestJackpot:[]});
-  const [transferNickname,setTransferNickname]=useState(''), [transferAmount,setTransferAmount]=useState('100'), [transferBusy,setTransferBusy]=useState(false), [transferMessage,setTransferMessage]=useState(''), [transferResult,setTransferResult]=useState(null);
 
   async function refreshUser(){const res=await fetch('/api/me',{cache:'no-store'});const data=await res.json();setUser(data.user||null);setGameClosed(data.gameClosed===true || isGameClosed());}
   function refreshBoards(){fetch('/api/leaderboards',{cache:'no-store'}).then(r=>r.json()).then(setBoards).catch(()=>{});}
@@ -144,20 +143,6 @@ export default function Home() {
     e.preventDefault();setBusy(true);setMessage('');
     try{const res=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nickname,password})});const data=await res.json();if(!res.ok)throw new Error(data.error||'요청을 처리하지 못했습니다.');await refreshUser();setAuthOpen(false);setNickname('');setPassword('');}
     catch(err){setMessage(err.message);}finally{setBusy(false);}
-  }
-
-  async function submitTransfer(e){
-    e.preventDefault();
-    if(!user){setAuthOpen(true);return;}
-    setTransferBusy(true);setTransferMessage('');setTransferResult(null);
-    try{
-      const res=await fetch('/api/transfers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nickname:transferNickname,amount:transferAmount,requestId:crypto.randomUUID()})});
-      const data=await res.json();
-      if(!res.ok)throw new Error(data.error||'별사탕 양도에 실패했습니다.');
-      setTransferResult(data);setTransferMessage(data.duplicate?'이미 처리된 양도 요청입니다.':'별사탕 양도가 완료되었습니다.');
-      setTransferNickname('');await refreshUser();
-    }catch(err){setTransferMessage(err.message);}
-    finally{setTransferBusy(false);}
   }
 
   async function postGame(body, deferResult=false){
@@ -243,22 +228,6 @@ export default function Home() {
 
 
     <section className="hall" id="rankings"><p className="eyebrow">명예의 전당</p><h2>HALL OF <em>FAME</em></h2><div className="ranking-grid cumulative-ranking"><article><span className="rank-icon">♛</span><div><small>행운의 주인공</small><h3>누적 당첨금 랭킹</h3><p></p>{boards.luckyStar&&boards.luckyStar.slice(0,10).map((x,i)=><p key={x.nickname}>{i+1}. {x.nickname} · ✷ {Number(x.winnings).toLocaleString()}</p>)}</div><b>{boards.luckyStar&&boards.luckyStar.length?'TOP 10':'—'}</b></article></div></section>
-    <section className="section transfer-section" id="star-candy-transfer">
-      <div className="section-heading"><div><p className="eyebrow">SHARE YOUR LUCK</p><h2>STAR CANDY <em>TRANSFER</em></h2></div></div>
-      <div className="transfer-panel">
-        <p className="transfer-intro">포털 친구에게 별사탕을 선물해 보세요.</p>
-        <div className="transfer-limits"><span>하루 최대 5회</span><span>하루 총 1,000개</span><span>수수료 10%</span></div>
-        {user ? <form className="transfer-form" onSubmit={submitTransfer}>
-          <label>받는 사람의 포털 닉네임<input value={transferNickname} onChange={e=>setTransferNickname(e.target.value)} maxLength={30} placeholder="닉네임을 정확히 입력해 주세요" required /></label>
-          <label>양도할 별사탕<input inputMode="numeric" pattern="[0-9]*" value={transferAmount} onChange={e=>setTransferAmount(e.target.value.replace(/[^0-9]/g,''))} required /></label>
-          <p className="transfer-fee-note">양도액에서 수수료 10%(소수점은 올림)가 차감돼요. 받는 사람은 {Math.max(0,Number(transferAmount||0)-Math.ceil(Number(transferAmount||0)*0.1)).toLocaleString()}개를 받아요.</p>
-          {transferMessage&&<p className={'transfer-message '+(transferResult?'success':'')}>{transferMessage}</p>}
-          {transferResult&&<p className="transfer-receipt">{transferResult.recipientNickname}에게 {Number(transferResult.receivedAmount).toLocaleString()}개 전달 · 수수료 {Number(transferResult.fee).toLocaleString()}개 · 남은 오늘 한도 {Number(transferResult.remainingAmount).toLocaleString()}개 / {Number(transferResult.remainingCount).toLocaleString()}회</p>}
-          <button className="modal-submit" disabled={transferBusy||!transferNickname.trim()||!transferAmount||Number(transferAmount)<1||Number(transferAmount)>1000}>{transferBusy?'PLEASE WAIT...':'별사탕 양도하기'}</button>
-        </form> : <div className="transfer-login"><p>별사탕을 양도하려면 포털 로그인이 필요해요.</p><button type="button" className="modal-submit" onClick={()=>setAuthOpen(true)}>PORTAL LOGIN</button></div>}
-        <small className="transfer-footnote">본인 계정으로는 양도할 수 없으며, 일일 한도는 한국 시간 자정을 기준으로 초기화됩니다.</small>
-      </div>
-    </section>
     <footer><div className="footer-mark">JINGLE <i>✦</i> JACKPOT!</div><p></p><small>ⓒ胡桃劇場</small></footer>
 
     {activeGame&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget&&!playing)setActiveGame(null);}}><form className="auth-modal game-modal" onSubmit={activeGame.code==='last-candle'?e=>{e.preventDefault();candleAction('start');}:playGame}>
