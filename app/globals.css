@@ -438,24 +438,3 @@ footer{background:#294638}
 
 /* Match the portal greeting text size (11px) on desktop and mobile. */
 .hero-desc{font-size:11px}
-
-/* Player-to-player star-candy transfer */
-.transfer-section{padding-top:56px;padding-bottom:64px}
-.transfer-panel{max-width:620px;margin:0 auto;padding:32px;border:1px solid #e4d7c4;border-radius:18px;background:rgba(255,255,255,.72);color:#57272d}
-.transfer-intro{text-align:center;margin:0 0 18px;color:#8b7a68;font-size:13px;letter-spacing:.04em}
-.transfer-limits{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 26px}
-.transfer-limits span{padding:7px 11px;border:1px solid #e4d7c4;border-radius:999px;color:#8b6d4b;font-size:11px;letter-spacing:.04em}
-.transfer-form{display:flex;flex-direction:column;gap:15px}
-.transfer-form label{display:flex;flex-direction:column;gap:8px;color:#76534a;font-size:12px;letter-spacing:.04em}
-.transfer-form input{width:100%;padding:13px 14px;border:1px solid #d9cbb8;border-radius:10px;background:#fffdf9;color:#57272d;font:inherit;outline:none}
-.transfer-form input:focus{border-color:#9b6a50;box-shadow:0 0 0 2px rgba(155,106,80,.12)}
-.transfer-fee-note,.transfer-footnote{display:block;color:#9a8876;font-size:11px;line-height:1.8}
-.transfer-fee-note{margin:-3px 0 0}
-.transfer-message{margin:0;color:#a33b43;font-size:12px;line-height:1.7}
-.transfer-message.success{color:#386b4d}
-.transfer-receipt{margin:0;padding:12px;border-radius:10px;background:#f8f1e7;color:#76534a;font-size:11px;line-height:1.8}
-.transfer-form .modal-submit,.transfer-login .modal-submit{width:100%;margin-top:4px}
-.transfer-login{text-align:center}
-.transfer-login p{color:#8b7a68;font-size:12px;margin:0 0 16px}
-.transfer-footnote{margin:18px 0 0;text-align:center}
-@media(max-width:600px){.transfer-panel{padding:23px 18px}.transfer-limits{gap:6px}.transfer-limits span{font-size:10px;padding:6px 9px}}
